@@ -1,17 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Contact - My Website</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact - Fixed Nav with Fade</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet" />
+
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Dancing Script', cursive;
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+    background-size: cover;
+    color: #222;
+  }
+
+  /* Fixed nav bar at top with background and fade effect */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(54, 69, 79, 0.95);
+    padding: 15px 0;
+    text-align: center;
+    z-index: 1000;
+    transition: opacity 0.6s ease;
+  }
+
+  nav.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  nav a {
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: 600;
+    color: #f39c12;
+    font-size: 1.3rem;
+    transition: color 0.3s ease;
+  }
+
+  nav a:hover {
+    color: #e67e22;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 100px auto 60px; /* Add top margin to avoid nav overlap */
+    padding: 40px 50px;
+    background: #ffffffdd;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    backdrop-filter: saturate(180%) blur(12px);
+    box-sizing: border-box;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+    margin-bottom: 30px;
+    text-align: center;
+    letter-spacing: 1.2px;
+  }
+
+  p.description {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: #555;
+    text-align: center;
+    margin-bottom: 50px;
+    font-family: Arial, sans-serif;
+  }
+
+  .social-section {
+    display: flex;
+    align-items: center;
+    margin-bottom: 60px;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .left-image {
+    flex-direction: row;
+  }
+
+  .right-image {
+    flex-direction: row-reverse;
+  }
+
+  .social-section img {
+    width: 220px;
+    height: 220px;
+    border-radius: 25px;
+    object-fit: cover;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .social-section img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 18px 35px rgba(0,0,0,0.3);
+  }
+
+  .social-text {
+    flex: 1;
+    font-size: 1.25rem;
+    color: #444;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    min-width: 280px;
+  }
+
+  .social-text h2 {
+    margin-top: 0;
+    font-size: 2rem;
+    color: #2c3e50;
+    letter-spacing: 0.5px;
+    background: linear-gradient(270deg, #e67e22, #f39c12, #e67e22);
+    background-size: 600% 600%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 8s ease infinite;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @media (max-width: 720px) {
+    .social-section {
+      flex-direction: column !important;
+      text-align: center;
+    }
+    .social-section.right-image,
+    .social-section.left-image {
+      flex-direction: column !important;
+    }
+    .social-section img {
+      width: 180px;
+      height: 180px;
+      margin-bottom: 20px;
+    }
+    .social-text {
+      min-width: auto;
+    }
+  }
+</style>
 </head>
 <body>
-  <h1>Contact Us</h1>
-  <nav>
+
+  <nav id="navbar">
     <a href="index.html">Home</a> |
     <a href="about.html">About</a> |
     <a href="contact.html">Contact</a>
   </nav>
-  <p>This is the contact page content.</p>
+
+  <div class="container">
+    <h1>Contact Me</h1>
+    <p class="description">Get in touch via my social profiles below! Click the images to visit.</p>
+
+    <div class="social-section left-image">
+      <a href="https://instagram.com/richmond1505l" target="_blank" rel="noopener" aria-label="Instagram">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" />
+      </a>
+      <div class="social-text">
+        <h2>Instagram</h2>
+        <p>Follow me on Instagram to see my latest photos and stories.</p>
+      </div>
+    </div>
+
+    <div class="social-section right-image">
+      <a href="https://www.linkedin.com/in/richmond-lee-436074202?originalSubdomain=sg" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" />
+      </a>
+      <div class="social-text">
+        <h2>LinkedIn</h2>
+        <p>Connect with me professionally on LinkedIn for updates and networking.</p>
+      </div>
+    </div>
+
+    <div class="social-section left-image">
+      <a href="https://github.com/richmondlee001/richmondlee001.github.io" target="_blank" rel="noopener" aria-label="GitHub">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733553.png" alt="GitHub" />
+      </a>
+      <div class="social-text">
+        <h2>GitHub</h2>
+        <p>Check out my projects and code repositories on GitHub.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fade nav on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 150) {
+        navbar.classList.add('hidden');
+      } else {
+        navbar.classList.remove('hidden');
+      }
+    });
+  </script>
 </body>
 </html>
